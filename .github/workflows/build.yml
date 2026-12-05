@@ -32,6 +32,11 @@ jobs:
       - name: Install SDK packages
         run: sdkmanager --install "platforms;android-34" "build-tools;34.0.0"
 
+      - name: Restore signing keystore
+        run: |
+          mkdir -p .keystore
+          echo "${{ secrets.NOSV_KEYSTORE_B64 }}" | base64 -d > .keystore/debug.keystore
+
       - name: Build module
         run: python3 scripts/build.py
 
