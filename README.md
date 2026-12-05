@@ -40,10 +40,12 @@
 
 ## 安装
 
-1. 下载 [`release/NoSafeVolume-1.0.apk`](release/NoSafeVolume-1.0.apk) 并安装；
+1. 下载 [`release/NoSafeVolume-1.1.0.apk`](release/NoSafeVolume-1.1.0.apk) 并安装；
 2. 打开 LSPosed 管理器 → 模块 → 启用 **音量自由**；
-3. 在“作用域”里勾选 **小天才桌面**（`com.xtc.i3launcher`）；
+3. 在“作用域”里勾选 **小天才桌面**（模块已内置 `xposedscope`，它会直接出现在**推荐应用**列表里）；
 4. 重启手表。
+
+> 从 v1.0.0 升级：v1.1.0 更换了签名，需先卸载旧版再安装，然后重新在 LSPosed 里启用 / 勾选作用域。
 
 如果你的 LSPosed 是带 `lspd-cli` 的手表定制版，也可以一条命令：
 
@@ -154,14 +156,15 @@ CI 见 [`.github/workflows/build.yml`](.github/workflows/build.yml)：
 ```text
 .
 ├─ app/src/main/
-│  ├─ AndroidManifest.xml          # LSPosed 模块清单
+│  ├─ AndroidManifest.xml          # LSPosed 模块清单（含 xposedscope 推荐作用域）
 │  ├─ assets/xposed_init           # 入口类 com.xtc.nosafevolume.MainHook
+│  ├─ res/values/arrays.xml        # xposedscope：推荐应用 = com.xtc.i3launcher
 │  └─ java/com/xtc/nosafevolume/
 │     └─ MainHook.java             # 全部 hook 逻辑
 ├─ stubs/                          # 仅编译期使用的 Xposed API 桩
 ├─ scripts/build.py                # 一键构建脚本
 ├─ docs/dialog.png                 # 弹窗截图
-├─ release/NoSafeVolume-1.0.apk    # 已签名成品（即 Z11 实测版本，debug 签名）
+├─ release/                        # 已签名成品（debug 签名）
 └─ .github/workflows/build.yml     # CI
 ```
 

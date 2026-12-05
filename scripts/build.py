@@ -188,9 +188,17 @@ def build() -> Path:
     )
 
     base_apk = BUILD / "base.apk"
+    aapt2 = build_tools / exe("aapt2")
+    link_inputs: list[Path] = []
+    res_dir = APP / "res"
+    if res_dir.is_dir():
+        res_zip = BUILD / "res.zip"
+        run([tool(aapt2), "compile", "--dir", res_dir, "-o", res_zip])
+        link_inputs.append(res_zip)
+
     run(
         [
-            tool(build_tools / exe("aapt2")),
+            tool(aapt2),
             "link",
             "-o",
             base_apk,
@@ -202,6 +210,7 @@ def build() -> Path:
             MIN_SDK,
             "--target-sdk-version",
             TARGET_SDK,
+            *link_inputs,
         ]
     )
 

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- LSPosed 作用域“推荐应用”：模块安装后会自动把小天才桌面列为推荐 -->
+    <string-array name="xposedscope">
+        <item>com.xtc.i3launcher</item>
+    </string-array>
+</resources>
