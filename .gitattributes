@@ -1,0 +1,9 @@
+# Normalize to LF in the repository so builds work the same on Windows/Linux.
+* text=auto eol=lf
+
+# Keep binaries untouched.
+*.apk   binary
+*.png   binary
+*.jar   binary
+*.keystore binary
+*.jks   binary

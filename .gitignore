@@ -1,0 +1,19 @@
+# --- build output ---
+build/
+*.idsig
+
+# --- signing material (never commit private keys) ---
+.keystore/
+*.keystore
+*.jks
+
+# --- IDE / local config ---
+.gradle/
+local.properties
+.idea/
+*.iml
+.DS_Store
+
+# --- python ---
+__pycache__/
+*.pyc

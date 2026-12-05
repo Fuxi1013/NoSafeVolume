@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.xtc.nosafevolume"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+    <application
+        android:label="音量自由"
+        android:hasCode="true"
+        android:allowBackup="false">
+
+        <meta-data
+            android:name="xposedmodule"
+            android:value="true" />
+        <meta-data
+            android:name="xposeddescription"
+            android:value="去掉连接蓝牙耳机时的“听力保护提醒”弹窗：自动执行确定逻辑并应用被挂起的音量，直接自由调节音量。作用域：com.xtc.i3launcher" />
+        <meta-data
+            android:name="xposedminversion"
+            android:value="93" />
+        <meta-data
+            android:name="xposedsharedprefs"
+            android:value="false" />
+    </application>
+</manifest>
