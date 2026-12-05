@@ -231,6 +231,9 @@ def build() -> Path:
     )
 
     keystore = Path(os.environ.get("NOSV_KEYSTORE", ROOT / ".keystore" / "debug.keystore"))
+    # 空文件 / 损坏的 keystore（例如 fork PR 拿不到 secret）就重新生成一个临时签名
+    if keystore.exists() and keystore.stat().st_size < 100:
+        keystore.unlink()
     if not keystore.exists():
         keystore.parent.mkdir(parents=True, exist_ok=True)
         run(
