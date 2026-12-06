@@ -40,12 +40,13 @@
 
 ## 安装
 
-1. 下载 [`release/NoSafeVolume-1.1.0.apk`](release/NoSafeVolume-1.1.0.apk) 并安装；
+1. 下载 [`release/NoSafeVolume-1.1.1.apk`](release/NoSafeVolume-1.1.1.apk) 并安装；
 2. 打开 LSPosed 管理器 → 模块 → 启用 **音量自由**；
 3. 在“作用域”里勾选 **小天才桌面**（模块已内置 `xposedscope`，它会直接出现在**推荐应用**列表里）；
 4. 重启手表。
 
-> 从 v1.0.0 升级：v1.1.0 更换了签名，需先卸载旧版再安装，然后重新在 LSPosed 里启用 / 勾选作用域。
+> 从 v1.0.0 升级：v1.1.0 起更换了签名，需先卸载旧版再安装；
+> v1.1.0 → v1.1.1 签名一致，可以直接覆盖安装。
 
 如果你的 LSPosed 是带 `lspd-cli` 的手表定制版，也可以一条命令：
 
@@ -187,6 +188,13 @@ CI 见 [`.github/workflows/build.yml`](.github/workflows/build.yml)：
 模块按桌面 `14.6.00` 的实际混淆符号（`vf`、`vf$a`、`VolumeDialogActivity.a()`）编写。
 桌面大版本更新后符号可能变化，日志里会出现 `hook vf.b failed`——**不会影响系统**，
 只是模块失效，需要按新版本重新定位。
+
+**蓝牙耳机下拖动音量条没反应 / 要在设置里调一次才恢复？**
+
+这是 v1.1.0 及更早版本的 bug：`com.xtc.i3launcher.vf` 里有 4 个同名字段 `a`，
+旧代码按名字取到了 `vf$a`，`AudioManagerEx.getInstance()` 抛 `NoSuchMethodError`，
+安全音量一直关不掉，音量一直被系统“挂起”。
+v1.1.1 已改为按类型/`ActivityThread.currentApplication()` 取 Context，升级即可。
 
 **其他小天才机型能用吗？**
 

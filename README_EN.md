@@ -35,13 +35,14 @@ Requirements: rooted (Magisk) + LSPosed. Module scope: `com.xtc.i3launcher`.
 
 ## Install
 
-1. Download and install [`release/NoSafeVolume-1.1.0.apk`](release/NoSafeVolume-1.1.0.apk).
+1. Download and install [`release/NoSafeVolume-1.1.1.apk`](release/NoSafeVolume-1.1.1.apk).
 2. Enable the module in LSPosed Manager.
 3. Tick **XTC Launcher** (`com.xtc.i3launcher`) in its scope — the module ships an
    `xposedscope` list, so it shows up under **recommended apps** automatically.
 4. Reboot the watch.
 
-> Upgrading from v1.0.0: v1.1.0 uses a different signing key; uninstall the old APK first.
+> Upgrading from v1.0.0: uninstall the old APK first (signing key changed in v1.1.0).
+> v1.1.0 → v1.1.1 can be installed as an update.
 
 With the watch-specific LSPosed build that ships `lspd-cli`:
 

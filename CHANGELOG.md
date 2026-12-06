@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.1.1 — 2026-12-06
+
+- 修复：`com.xtc.i3launcher.vf` 中存在多个同名字段 `a`（Context / vf 单例 /
+  String / vf$a），旧代码按名字取到了 `vf$a`，导致
+  `AudioManagerEx.getInstance()` 抛 `NoSuchMethodError`，安全音量一直关不掉；
+  表现为蓝牙耳机下**拖动音量条无反应**、要在设置里调一次才恢复；
+- 现在优先用 `ActivityThread.currentApplication()` 取 Context，失败再按字段类型兜底；
+- 合并拖动音量条时短时间内的重复调度，避免刷屏。
+
 ## v1.1.0 — 2026-12-06
 
 - 新增 LSPosed 作用域「推荐应用」声明（`xposedscope`）：安装后自动推荐
